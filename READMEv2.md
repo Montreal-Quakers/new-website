@@ -1,3 +1,7 @@
+# Alerts
+
+Change alerts in src/consts.ts
+
 - [About this website](#about-this-website)
 - [The short version](#the-short-version)
 - [Where to find stuff](#where-to-find-stuff)
@@ -40,6 +44,7 @@ pubDate: 2026-05-24
 ---
 Write your post here!
 ```
+
 1. In the "front matter" (the text separated by three dashes ```---```)
 
 - Change:
@@ -50,6 +55,7 @@ Write your post here!
   - Author (to your name, for instance ```author: "Shelly"```)
   - Publication Date (`pubDate: 2026-05-24`)
   - If you do not have a translated version of the post, you don't need to worry about the ```translationID``` line. You can 1) delete it, 2) leave it blank, or 3) put in a random value. If you do have a translated version of the post, choose a unique code for ```translationID``` (for instance, ```translationID: "helloworld"```), and the website will automatically link between English and French pages that have the same ```translationID``` code.  
+
 1. Write your blog post after the second three dashes (```---```) the way you would write an email. GitHub will translate this into HTML.
 
 The full sample blog post would look like this (```src/content/posts/2026-05-24-hello-world.md```):
@@ -105,6 +111,7 @@ This site is designed so that it's fairly easy to change text as needed. Minor m
 # Some basics
 
 Some basics about how this website works:
+
 - A [tutorial](https://help.github.com/en/github/managing-files-in-a-repository/editing-files-in-your-repository) on how to change files on GitHub.
 - Posts are in the simplified [Markdown](https://guides.github.com/features/mastering-markdown/) format.
 - You don't need to memorize any of that, just look it up anytime you need it. Besides, there are really only four things you are likely to need:

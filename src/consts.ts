@@ -49,6 +49,9 @@ export const ALERTS = {
       { tid: "home", en: "en-xmas-closing-greene", fr: "fr-xmas-closing-greene" },
       { tid: "greene-centre", en: "en-xmas-closing-greene", fr: "fr-xmas-closing-greene" },
       */
+      { tid: "home", en: "en-xmas-closing-greene", fr: "fr-xmas-closing-greene" },
+      { tid: "intro", en: "en-xmas-closing-greene", fr: "fr-xmas-closing-greene" },
+      { tid: "greene-centre", en: "en-xmas-closing-greene", fr: "fr-xmas-closing-greene" },
 
       /* EASTER
       { tid: "home", en: "en-easter-closing-greene", fr: "fr-easter-closing-greene" },
