@@ -181,6 +181,7 @@ img.linkoff .navbar a {
   background-position: 0% 95%;
   background-size: calc(100% - 1.43em) 1px;
   display: inline;
+  white-space: nowrap;
 
   &:hover {
     background-size: 0% 1px;
@@ -707,6 +708,7 @@ main .container-content {
   border-radius: 12px;
   color: var(--alert-text);
   background-image: none;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 
   &::after {
     display: none !important;

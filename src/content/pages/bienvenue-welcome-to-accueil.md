@@ -1,5 +1,6 @@
 ---
 lang: fr
+title: Redirection à la page d'accueil
 translationID: bienvenue-welcome
 og-title: Accueil
 ---

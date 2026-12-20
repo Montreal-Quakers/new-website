@@ -1,1 +1,1 @@
-The Greene Centre will be closed the 20st and 27th of December, 2026. We will meet on our new Zoom link on those dates. [Contact us](/contact) for the link. We're back in the Greene Centre on January 3th, 2027.
+The Greene Centre will be closed the 20th and 27th of December, 2026. We will meet on our new Zoom link on those dates. [Contact us](/contact) for the link. We're back in the Greene Centre on January 3rd, 2027.

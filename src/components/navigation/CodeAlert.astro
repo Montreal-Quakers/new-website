@@ -41,40 +41,67 @@ const BlueContent = renderedBlue?.Content;
 <div class="container-alert">
   {RedContent && (
     <div class="stickystart redalert">
-      <div></div>
+    <div class="alert-icon-wrap">
+      <Icon name="exclamation-circle" class="alert-icon" />
+    </div>
       <div class="alert">
-        <Icon name="exclamation-circle" class="alert-icon" />
         <div class="alert-text"><RedContent /></div>
       </div>
-      <CloseButton />
+    {/*<CloseButton />*/}
     </div>
   )}
 
   {BlueContent && (
     <div class="stickystart bluealert">
-      <div></div>
       <div class="alert">
         <Icon name="fa7-solid:info-circle" class="alert-icon" />
         <div class="alert-text"><BlueContent /></div>
       </div>
-      <CloseButton />
+    {/*<CloseButton />*/}
     </div>
   )}
 </div>
 
 <style>
+
+  .stickystart {
+    display: grid;
+    grid-template-columns: minmax(1rem, 1fr) minmax(0, 102ch) minmax(1rem, 1fr);
+    align-items: center;
+  }
+  .alert-icon-wrap {
+    grid-column: 1;
+    justify-self: start;
+    padding: 5px 16px;
+    display: flex;
+    align-items: center;
+    color: var(--alert-text);
+  }
   .alert-icon {
     width: 1.25rem;
     height: 1.25rem;
     flex-shrink: 0;
+    color: inherit;
   }
   .alert {
     display: flex;
+    grid-column: 2;
+    justify-content: center;
+    justify-self: center;
     align-items: center;
     gap: 0.5rem;
+    max-width: min(102ch, 100%);
   }
   .alert-text :global(p) {
     display: inline; /* Keeps markdown paragraphs from breaking layout */
     margin: 0;
+    & a {
+      white-space: nowrap;
+    }
   }
+
+.stickystart > :last-child:not(.alert) {
+  grid-column: 3;
+  justify-self: end;
+}
 </style>
