@@ -23,21 +23,22 @@ const siteTitle = isFr ? siteConfig.title_fr : siteConfig.title;
 const metaDescription = excerpt || description || siteTitle;
 ---
 
-<script is:inline>
-  // Quick check for saved theme before the rest of the page renders
-  const theme = localStorage.getItem('theme');
-  if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.classList.add('darkmode');
-  } else {
-    document.documentElement.classList.add('lightmode');
-  }
-</script>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#01579B">
-<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-  <meta charset="UTF-8">
+  <script is:inline>
+    (() => {
+      const saved = localStorage.getItem('darkMode');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const useDark = saved === 'enabled' || (!saved && prefersDark);
+      const root = document.documentElement;
+      root.classList.toggle('darkmode', useDark);
+      root.classList.toggle('lightmode', !useDark);
+      root.style.colorScheme = useDark ? 'dark' : 'light';
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#01579B">
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
   <meta http-equiv="Content-Security-Policy" 
       content="worker-src 'self' blob:; 
                script-src 'self' 'unsafe-inline' data: localhost:* https://*.canadahelps.org https://maps.googleapis.com; 
@@ -46,17 +47,17 @@ const metaDescription = excerpt || description || siteTitle;
                img-src 'self' data: https://maps.gstatic.com https://maps.googleapis.com https://*.ggpht.com;
                frame-src 'self' https://*.canadahelps.org https://calendar.google.com https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com;">
 
-<Font cssVariable="--font-bitter" />
-<Font cssVariable="--font-courier" />
-<Font cssVariable="--font-source-sans" />
-<ClientRouter />
+  <Font cssVariable="--font-bitter" />
+  <Font cssVariable="--font-courier" />
+  <Font cssVariable="--font-source-sans" />
+  <ClientRouter />
 
-{translationID === "contribution" && <link rel="dns-prefetch" href="https://canadahelps.org">}
-{translationID === "home" && <link rel="dns-prefetch" href="https://youtube.com">}
-{translationID === "calendar" && <link rel="dns-prefetch" href="https://calendar.google.com">}
-{["greene-centre", "midweek", "quebec", "south_shore"].includes(translationID) && (
-  <link rel="dns-prefetch" href="https://maps.google.com">
-)}
+  {translationID === "contribution" && <link rel="dns-prefetch" href="https://canadahelps.org">}
+  {translationID === "home" && <link rel="dns-prefetch" href="https://youtube.com">}
+  {translationID === "calendar" && <link rel="dns-prefetch" href="https://calendar.google.com">}
+  {["greene-centre", "midweek", "quebec", "south_shore"].includes(translationID) && (
+    <link rel="dns-prefetch" href="https://maps.google.com">
+  )}
 
   <meta name="description" content={metaDescription}>
 

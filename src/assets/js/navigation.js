@@ -1,36 +1,20 @@
 // navigation.js
-{/* 
-  Table of contents
-
-1) Variables setting up breakpoint and intersectional observer
-2) Intersection Observer(for scroll effects)
-  2a) Scroll to top button
-2b) Sticky navbar on widescreens
-3) Dropdown behaviour
-4) Language switcher flip icon
-5) Toggle light and dark mode
- */}
+//
+//   Table of contents
+//
+// 1) Variables setting up breakpoint and intersectional observer
+// 2) Intersection Observer(for scroll effects)
+//   2a) Scroll to top button
+// 2b) Sticky navbar on widescreens
+// 3) Dropdown behaviour
+// 4) Language switcher flip icon
+//
 
 import { navigate } from 'astro:transitions/client';
 
 // -------------------------------------------------------------
 // GLOBAL EVENT LISTENERS & FUNCTIONS (Run once on site load)
 // -------------------------------------------------------------
-
-// Dark Mode Toggle
-document.addEventListener('click', (e) => {
-  const toggleBtn = e.target.closest('#dark-mode-toggle');
-  if (!toggleBtn) return;
-
-  const isDark = document.documentElement.classList.contains('darkmode');
-  if (isDark) {
-    document.documentElement.classList.replace('darkmode', 'lightmode');
-    localStorage.setItem('darkMode', 'lightmode');
-  } else {
-    document.documentElement.classList.replace('lightmode', 'darkmode');
-    localStorage.setItem('darkMode', 'enabled');
-  }
-});
 
 // Navigation Click Handler (Mobile Toggle, Submenus, Click-Away)
 window.addEventListener('click', (e) => {
@@ -128,16 +112,6 @@ window.flipIcon = function (e) {
 // PAGE TRANSITION OBSERVERS (Re-run on every page load)
 // -------------------------------------------------------------
 document.addEventListener('astro:page-load', () => {
-  // Theme state sync
-  const currentTheme = localStorage.getItem('darkMode');
-  if (currentTheme === 'enabled') {
-    document.documentElement.classList.add('darkmode');
-    document.documentElement.classList.remove('lightmode');
-  } else if (currentTheme === 'lightmode') {
-    document.documentElement.classList.remove('darkmode');
-    document.documentElement.classList.add('lightmode');
-  }
-
   // Elements & Observers
   const NavBar = document.getElementById("myNavbar");
   const ScrollToTopBtn = document.getElementById("topBtn");

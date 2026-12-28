@@ -61,6 +61,7 @@ html,
 [data-theme="dark"],
 .darkmode,
 :root.darkmode {
+  color-scheme: dark;
   --body-text: white;
   --color-1: oklch(0.7423 0.073 271.4); // #9fa8da (True range: oklch(0.7423 0.1589 271.4)) or #647ce4
   --color-1-dark: oklch(from var(--color-1) 0.59 c h); //#002984
@@ -99,6 +100,7 @@ html,
 
 .lightmode {
   --_is-dark: 0;
+  color-scheme: light;
 }
 
 
